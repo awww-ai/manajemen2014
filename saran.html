@@ -120,7 +120,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('saran');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -139,7 +138,7 @@
             async function fetchData() {
                 showLoading();
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getSaranData' }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -231,7 +230,7 @@
                 if (!isUpdate) delete formData.data.saran_id;
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -275,7 +274,7 @@
             window.deleteSaran = async (id) => {
                 if (confirm('Anda yakin ingin menghapus data ini?')) {
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteRow', sheetName: 'SaranKritik', id: id, idColumnName: 'saran_id' }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -292,7 +291,7 @@
                 const actionText = shouldArchive ? 'mengarsipkan' : 'membatalkan arsip';
                 if (confirm(`Yakin ingin ${actionText} saran ini?`)) {
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'updateSaranStatus', saran_id: id, status: newStatus }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }

@@ -95,7 +95,6 @@
     
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('index');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -104,7 +103,7 @@
 
             async function fetchData() {
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST',
                         redirect: 'follow',
                         body: JSON.stringify({ action: 'getDashboardData' }),

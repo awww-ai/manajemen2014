@@ -150,7 +150,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('tabungan');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -184,7 +183,7 @@
 
             async function fetchData() {
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getTabunganPageData' }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -301,7 +300,7 @@
                     saldoInfoContainer.classList.remove('hidden');
                     saldoDisplay.textContent = 'Memuat...';
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'getSiswaBalance', siswa_id: selectedOption.dataset.id }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -367,7 +366,7 @@
                 }
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -404,7 +403,7 @@
             window.deleteTransaksi = async (id) => {
                 if (confirm('Yakin ingin menghapus transaksi ini?')) {
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteRow', sheetName: 'Tabungan', id: id, idColumnName: 'transaksi_tabungan_id' }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }

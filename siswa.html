@@ -108,7 +108,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('siswa');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -131,7 +130,7 @@
             async function fetchData() {
                 showLoading();
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST',
                         redirect: 'follow',
                         body: JSON.stringify({ action: 'getSiswaData' }),
@@ -192,7 +191,7 @@
                 };
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -261,7 +260,7 @@
             window.deleteSiswa = async (siswaId) => {
                 if (confirm('Apakah Anda yakin ingin menghapus siswa ini?')) {
                     try {
-                         const response = await fetch(WEB_APP_URL, {
+                         const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteSiswa', siswa_id: siswaId }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }

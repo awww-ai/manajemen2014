@@ -84,7 +84,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('piala');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -101,7 +100,7 @@
             async function fetchData() {
                 showLoading();
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getPialaPageData' }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -181,7 +180,7 @@
                 if (!isUpdate) delete formData.data.piala_id;
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -217,7 +216,7 @@
             window.deletePiala = async (id) => {
                 if (confirm('Anda yakin ingin menghapus data piala ini?')) {
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteRow', sheetName: 'Piala', id: id, idColumnName: 'piala_id' }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }

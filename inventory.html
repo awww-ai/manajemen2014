@@ -101,7 +101,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('inventory');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -117,7 +116,7 @@
             async function fetchData() {
                 showLoading();
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getInventoryData' }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -206,7 +205,7 @@
                 if (!isUpdate) delete formData.data.item_id;
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -257,7 +256,7 @@
             window.deleteItem = async (id) => {
                 if (confirm('Anda yakin ingin menghapus item ini?')) {
                     try {
-                        const response = await fetch(WEB_APP_URL, {
+                        const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteRow', sheetName: 'Inventory', id: id, idColumnName: 'item_id' }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }

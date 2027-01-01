@@ -63,7 +63,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = getBackendUrl('absensi');
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -81,7 +80,7 @@
             async function fetchData(tanggal) {
                 contentContainer.innerHTML = `<div class="text-center py-10 text-gray-500">Memuat data...</div>`;
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getAbsensiData', tanggal: tanggal }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -205,7 +204,7 @@
                 }
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'addAbsensi', tanggal: tanggalInput.value, records: records }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -242,7 +241,7 @@
                 closeEditModal();
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -280,7 +279,7 @@
             window.deleteAbsensi = async (absensiId) => {
                 if (confirm('Yakin ingin menghapus catatan absen ini?')) {
                     try {
-                         const response = await fetch(WEB_APP_URL, {
+                         const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteAbsensi', absensi_id: absensiId }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
