@@ -13,6 +13,7 @@
             font-family: 'Inter', sans-serif;
         }
     </style>
+    <script src="config.js"></script>
 </head>
 <body class="bg-gray-100">
 
@@ -58,7 +59,6 @@
         document.addEventListener('DOMContentLoaded', function () {
             // --- KONFIGURASI PENTING ---
             // Ganti dengan URL Web App Anda yang sudah di-deploy
-            const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbywZvxjwx6ua_-GOsnAnwqwoRVAsQnvXOmWQrVlxl08J4tOlfuq04rDGbqIrwNIb0zB/exec';
 
             const loginForm = document.getElementById('login-form');
             const loginButton = document.getElementById('login-button');
@@ -83,7 +83,7 @@
                 };
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST',
                         // Redirect 'follow' diperlukan untuk menangani CORS
                         redirect: 'follow',

@@ -24,6 +24,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 const logoutButton = document.getElementById("logout-button");
                 if (logoutButton) {
                     logoutButton.addEventListener('click', () => {
+                        // Matikan token di server juga, tanpa menunggu jawabannya
+                        backendFetch({ method: 'POST', body: JSON.stringify({ action: 'handleLogout' }), keepalive: true }).catch(() => {});
                         localStorage.removeItem('userData');
                         window.location.href = 'login.html';
                     });

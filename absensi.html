@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style> body { font-family: 'Inter', sans-serif; } </style>
+    <script src="config.js"></script>
 </head>
 <body class="bg-gray-100">
 
@@ -62,7 +63,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyIWvGJ_kMe2ie_SHGd58Khhj_Cov932_dzGZeUTw-Hc5frcMlqPWD-sFAPnlnyBQom/exec';
             const userData = JSON.parse(localStorage.getItem('userData'));
             if (!userData) { window.location.href = 'login.html'; return; }
 
@@ -80,7 +80,7 @@
             async function fetchData(tanggal) {
                 contentContainer.innerHTML = `<div class="text-center py-10 text-gray-500">Memuat data...</div>`;
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'getAbsensiData', tanggal: tanggal }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -204,7 +204,7 @@
                 }
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify({ action: 'addAbsensi', tanggal: tanggalInput.value, records: records }),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -241,7 +241,7 @@
                 closeEditModal();
 
                 try {
-                    const response = await fetch(WEB_APP_URL, {
+                    const response = await backendFetch({
                         method: 'POST', redirect: 'follow',
                         body: JSON.stringify(formData),
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -279,7 +279,7 @@
             window.deleteAbsensi = async (absensiId) => {
                 if (confirm('Yakin ingin menghapus catatan absen ini?')) {
                     try {
-                         const response = await fetch(WEB_APP_URL, {
+                         const response = await backendFetch({
                             method: 'POST', redirect: 'follow',
                             body: JSON.stringify({ action: 'deleteAbsensi', absensi_id: absensiId }),
                             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
