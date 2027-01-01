@@ -1,5 +1,5 @@
 // URL backend (Google Apps Script) untuk semua halaman.
-const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxr2ICo_C96PDnyqOl4-joM2l6Dy8c-wkfZcSIfgZ88_sto-Mx7PUo3_0ISTtD5Omw/exec';
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzs4gedUQ79vPlB9huJfI8V577uBZte1eXoHjYHvE5QfJm3JBA1xQInQtm37sUTg_tq/exec';
 
 // Pengganti fetch() untuk backend: menyertakan token login, dan kembali ke
 // halaman login kalau sesinya sudah tidak berlaku.
